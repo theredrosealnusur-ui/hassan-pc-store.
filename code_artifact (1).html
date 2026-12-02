@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="حسن محمد PC">
+    <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%AD%D8%B3%D9%86%20%D9%85%D8%AD%D9%85%D8%AF%20%7C%20HASSAN%20PC%22%7D">
+    <title>حسن محمد | متجر تجميعات البي سي والهاردوير الاحترافي</title>
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خط Cairo و Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- استدعاء أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070a12;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.07), transparent 35%),
+                radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.07), transparent 40%);
+            color: #f8fafc;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-header {
+            background: rgba(7, 10, 18, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .product-card {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 20px 38px -15px rgba(14, 165, 233, 0.28);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.07);
+        }
+        .product-img {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- حاوية الإشعارات المنبثقة -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- زر الدعم الفني العائم -->
+    <button type="button" onclick="toggleSupportModal()" title="الدعم الفني المباشر - حسن محمد"
+        class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black text-sm shadow-2xl shadow-sky-500/30 border border-white/15 transition-all hover:scale-105">
+        <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <i class="fa-solid fa-headset text-base"></i>
+        <span class="hidden sm:inline">الدعم الفني</span>
+    </button>
+
+    <!-- نافذة الدعم الفني والرسائل المباشرة -->
+    <div id="support-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-sky-500/30 rounded-t-3xl sm:rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800 bg-gradient-to-l from-sky-950/70 via-slate-950 to-indigo-950/60">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-amber-500 flex items-center justify-center text-slate-950 text-xl font-black shadow-lg">
+                        <i class="fa-solid fa-headset"></i>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-slate-950"></span>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white">الدعم الفني • حسن محمد</h3>
+                        <p class="text-[11px] text-emerald-400 font-bold">رسائل الموقع + واتساب مباشر (07738325031)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleSupportModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- شريط التبديل -->
+            <div class="px-4 sm:px-5 pt-3 pb-2 bg-slate-950/70 border-b border-slate-800/80">
+                <div class="grid grid-cols-2 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs font-black">
+                    <button type="button" id="sup-tab-chat" onclick="switchSupportTab('chat')"
+                        class="py-2 px-3 rounded-lg bg-sky-500 text-slate-950 transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>إرسال رسالة</span>
+                    </button>
+                    <button type="button" id="sup-tab-inbox" onclick="switchSupportTab('inbox')"
+                        class="py-2 px-3 rounded-lg text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>وارد الإدارة</span>
+                        <span id="support-inbox-badge" class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] px-1.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+                <!-- تبويب إرسال رسالة -->
+                <div id="support-view-chat" class="space-y-4">
+                    <div id="support-messages-list" class="space-y-3 bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 max-h-48 overflow-y-auto"></div>
+
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-bold text-slate-400 block">استفسارات سريعة:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="applyQuickSupportTopic('أريد مساعدة في اختيار تجميعة مناسبة لميزانيتي وللألعاب.')"
+                                class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-500/20 border border-slate-700 text-[11px] font-bold text-sky-300 transition-all">
+                                اختيار تجميعة PC
+                            </button>
+                            <button type="button" onclick="applyQuickSupportTopic('استفسر عن الضمان، الصيانة، أو التوصيل إلى محافظتي.')"
+                                class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-slate-700 text-[11px] font-bold text-amber-300 transition-all">
+                                الضمان والتوصيل
+                            </button>
+                            <button type="button" onclick="applyQuickSupportTopic('لدي استفسار بخصوص الدفع عبر بطاقة كي كارد (QiCard).')"
+                                class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-500/20 border border-slate-700 text-[11px] font-bold text-emerald-300 transition-all">
+                                الدفع عبر كي كارد
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="support-ticket-form" onsubmit="submitSupportTicket(event)" class="space-y-2.5 pt-2 border-t border-slate-800">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="sup-name" placeholder="اسمك الكريم *"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs sm:text-sm text-white focus:border-sky-500 focus:outline-none">
+                            <input type="tel" id="sup-phone" placeholder="رقم هاتفك / واتساب *"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs sm:text-sm text-white focus:border-sky-500 focus:outline-none">
+                        </div>
+
+                        <select id="sup-topic" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs sm:text-sm text-white focus:border-sky-500 focus:outline-none">
+                            <option value="استفسار عن تجميعة أو قطعة">استفسار عن تجميعة أو قطعة</option>
+                            <option value="دعم فني وصيانة">دعم فني وصيانة</option>
+                            <option value="متابعة طلب أو شحن">متابعة طلب أو شحن</option>
+                            <option value="استفسار عن الدفع (كي كارد / استلام)">استفسار عن الدفع (كي كارد / استلام)</option>
+                        </select>
+
+                        <textarea id="sup-message" rows="3" placeholder="اكتب رسالتك أو استفسارك هنا..."
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs sm:text-sm text-white focus:border-sky-500 focus:outline-none resize-none"></textarea>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                            <button type="submit"
+                                class="py-3 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs shadow-lg shadow-sky-500/20 transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-inbox"></i>
+                                <span>إرسال للموقع</span>
+                            </button>
+                            <button type="button" onclick="sendSupportTicketToWhatsApp()"
+                                class="py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>إرسال لواتساب</span>
+                            </button>
+                            <button type="button" onclick="copySupportMessageOnly()"
+                                class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>نسخ الرسالة</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- تبويب صندوق وارد الإدارة (محمي لحسن محمد فقط) -->
+                <div id="support-view-inbox" class="hidden space-y-3">
+                    <div id="support-admin-lock-screen" class="bg-slate-950 border border-amber-500/30 rounded-2xl p-5 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center mx-auto text-xl">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="text-sm font-black text-white">صندوق وارد الإدارة (حسن محمد فقط)</h4>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                الرد على الدعم الفني وقراءة الرسائل الواردة مقتصر على الإدارة فقط. أدخل رمز الإدارة لفتح الصندوق.
+                            </p>
+                        </div>
+                        <form onsubmit="unlockSupportAdmin(event)" class="space-y-2 max-w-xs mx-auto pt-1">
+                            <input type="password" id="support-admin-pin" dir="ltr" placeholder="أدخل رمز الإدارة السري..."
+                                class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-center text-xs text-white font-mono focus:border-amber-400 focus:outline-none">
+                            <button type="submit"
+                                class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition-all">
+                                فتح صندوق الإدارة
+                            </button>
+                        </form>
+                        <p class="text-[10px] text-slate-500">الرمز الافتراضي: <span dir="ltr" class="font-mono text-slate-400">07738325031</span></p>
+                    </div>
+
+                    <div id="support-admin-panel" class="hidden space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-3">
+                            <div>
+                                <h4 class="text-xs font-black text-emerald-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                    <span>لوحة إدارة الدعم الفني — حسن محمد</span>
+                                </h4>
+                                <p class="text-[10px] text-slate-400">يمكنك الرد على رسائل الزبائن وحفظها على الموقع.</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="lockSupportAdmin()"
+                                    class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-[10px] font-bold text-amber-300 transition-all">
+                                    قفل
+                                </button>
+                                <button type="button" onclick="clearSupportInbox()"
+                                    class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-[10px] font-bold text-rose-400 transition-all">
+                                    مسح الكل
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <input type="text" id="support-inbox-search" oninput="renderSupportInbox()"
+                                placeholder="ابحث باسم المرسل، الهاتف، أو التذكرة..."
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl py-2 pr-9 pl-3 text-xs text-white focus:border-sky-500 focus:outline-none">
+                            <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-400 text-xs"></i>
+                        </div>
+
+                        <div id="support-inbox-list" class="space-y-3 max-h-80 overflow-y-auto pr-0.5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل العلوي الجديد -->
+    <header class="glass-header sticky top-0 z-30 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <!-- هوية وشعار المتجر -->
+            <a href="#" class="flex items-center gap-3 shrink-0 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-amber-500 p-0.5 shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-slate-950 rounded-2xl flex items-center justify-center font-black text-base text-white tracking-tighter">
+                        HM
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-lg sm:text-xl font-black text-white leading-none">حسن محمد</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-black">PRO</span>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-sky-400 tracking-widest uppercase block mt-0.5">HASSAN PC HARDWARE</span>
+                </div>
+            </a>
+
+            <!-- روابط سطح المكتب -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-300">
+                <a href="#products" class="hover:text-sky-400 transition-colors">التجميعات والقطع</a>
+                <a href="#builder" class="hover:text-amber-400 transition-colors">صمّم تجميعتك</a>
+                <a href="#categories" class="hover:text-sky-400 transition-colors">الأقسام</a>
+                <button type="button" onclick="toggleSupportModal('chat')" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                    <span>الدعم الفني</span>
+                    <span id="nav-support-count" class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">0</span>
+                </button>
+            </nav>
+
+            <!-- حقل البحث المباشر -->
+            <div class="hidden md:flex relative flex-1 max-w-xs">
+                <input type="text" id="nav-search" placeholder="ابحث عن RTX 4070، Ryzen، شاشة..."
+                    class="w-full bg-slate-900/90 border border-slate-800 focus:border-sky-500 rounded-2xl py-2 pr-9 pl-3 text-xs text-white focus:outline-none">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-400 text-xs"></i>
+            </div>
+
+            <!-- أزرار العملة والتطبيق والمشاركة والسلة -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="currency-toggle-btn" onclick="toggleCurrency()" title="تبديل العملة الأساسية"
+                    class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-black text-amber-300 transition-all">
+                    <span id="currency-label">USD ($)</span>
+                </button>
+
+                <button type="button" id="install-app-btn" onclick="triggerAppInstall()" title="تثبيت كتطبيق"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/30 text-xs font-black transition-all">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span>تثبيت</span>
+                </button>
+
+                <button type="button" onclick="openShareModal()" title="مشاركة المتجر"
+                    class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sky-400 hover:text-sky-300 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-share-nodes text-sm"></i>
+                </button>
+
+                <button type="button" onclick="toggleCart()" title="سلة المشتريات"
+                    class="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black flex items-center justify-center shadow-lg shadow-sky-500/20 transition-all">
+                    <i class="fa-solid fa-cart-shopping text-sm"></i>
+                    <span id="cart-badge" class="absolute -top-1.5 -left-1.5 min-w-5 h-5 px-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black flex items-center justify-center border-2 border-slate-950">0</span>
+                </button>
+
+                <button type="button" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 px-4 py-4 space-y-3 text-sm font-bold">
+            <div class="relative">
+                <input type="text" id="mobile-search" placeholder="ابحث عن تجميعة أو قطعة..."
+                    class="w-full bg-slate-900 border border-slate-800 rounded-xl py-2 pr-9 pl-3 text-xs text-white focus:border-sky-500 focus:outline-none">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-400 text-xs"></i>
+            </div>
+            <div class="flex flex-col gap-2">
+                <a href="#products" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-xl bg-slate-900 text-slate-200">التجميعات والقطع</a>
+                <a href="#builder" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-xl bg-slate-900 text-slate-200">صمّم تجميعتك</a>
+                <a href="#categories" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-xl bg-slate-900 text-slate-200">الأقسام</a>
+                <button type="button" onclick="toggleMobileMenu(); toggleSupportModal('chat');" class="py-2 px-3 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 text-right">
+                    الدعم الفني المباشر
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- الواجهة الرئيسية (Hero Section) مع صورة حقيقية عالية الدقة -->
+    <section class="relative overflow-hidden py-12 sm:py-18 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-right">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-extrabold">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>أسعار السوق الحقيقية • الصرف المعتمد 1$ = 1,500 د.ع</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+                    قوة الأداء الحقيقية في <span class="bg-gradient-to-r from-sky-400 via-blue-400 to-amber-400 bg-clip-text text-transparent">متجر حسن محمد</span> للبي سي
+                </h1>
+
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    تجميعات ألعاب ومونتاج مبنية بأحدث قطع الهاردوير الأصلية مع صور حقيقية ومواصفات دقيقة، ودفع ميسّر عبر بطاقة كي كارد (QiCard) أو عند الاستلام لجميع محافظات العراق.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                    <a href="#products" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-sm shadow-lg shadow-sky-500/25 transition-all">
+                        تصفح المنتجات بالصور
+                    </a>
+                    <a href="#builder" class="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-black text-sm transition-all">
+                        صمّم تجميعتك
+                    </a>
+                </div>
+
+                <!-- مؤشرات الثقة -->
+                <div class="grid grid-cols-3 gap-3 pt-2 border-t border-slate-800/80 text-center lg:text-right">
+                    <div>
+                        <span class="text-lg sm:text-xl font-black text-white block">+100%</span>
+                        <span class="text-[11px] text-slate-400">قطع أصلية مختومة</span>
+                    </div>
+                    <div>
+                        <span class="text-lg sm:text-xl font-black text-sky-400 block">18 محافظة</span>
+                        <span class="text-[11px] text-slate-400">توصيل سريع ومؤمّن</span>
+                    </div>
+                    <div>
+                        <span class="text-lg sm:text-xl font-black text-amber-400 block">QiCard</span>
+                        <span class="text-[11px] text-slate-400">دفع إلكتروني أو نقدي</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة العرض الرئيسية بصورة حقيقية -->
+            <div class="lg:col-span-6">
+                <div class="relative rounded-3xl overflow-hidden border border-slate-700/80 bg-slate-900 shadow-2xl group">
+                    <div class="relative h-64 sm:h-80 overflow-hidden bg-slate-950">
+                        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=85"
+                             onerror="this.onerror=null;this.src='https://placehold.co/900x600/0f172a/38bdf8?text=HASSAN+PC+HM-900';"
+                             alt="تجميعة الوحش HM-900"
+                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+                        <div class="absolute top-4 right-4 flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-black shadow-lg">تجميعة الفئة العليا</span>
+                            <span class="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur border border-white/10 text-emerald-400 text-xs font-bold">متوفر الآن</span>
+                        </div>
+                        <div class="absolute bottom-4 right-4 left-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-black text-white">تجميعة الوحش HM-900</h2>
+                                <p class="text-xs text-slate-300 mt-0.5">Core i9-14900K • RTX 4090 24GB • 64GB DDR5</p>
+                            </div>
+                            <div class="bg-slate-950/90 backdrop-blur border border-slate-800 rounded-2xl px-4 py-2.5 flex items-center gap-3 shrink-0">
+                                <div>
+                                    <span class="price-display text-lg font-black text-sky-400 block" data-usd="3450">$3,450</span>
+                                    <span class="price-sub-display text-[11px] font-extrabold text-emerald-400 block" data-usd="3450">5,175,000 د.ع</span>
+                                </div>
+                                <button type="button" onclick="addToCartById(1)" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition-all">
+                                    اطلب الآن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأقسام السريعة بالصور الحقيقية -->
+    <section id="categories" class="py-12 border-b border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div>
+                <h2 class="text-2xl font-black text-white">تصفح حسب الفئة</h2>
+                <p class="text-xs sm:text-sm text-slate-400">اختر القسم المناسب لاستخدامك وميزانيتك</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <button type="button" onclick="filterCategory('gaming')" class="group relative h-36 rounded-2xl overflow-hidden border border-slate-800 hover:border-sky-500/60 text-right transition-all">
+                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=700&q=80"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x350/0f172a/38bdf8?text=Gaming+PC';"
+                         alt="تجميعات الألعاب" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+                    <div class="absolute bottom-3 right-3 left-3">
+                        <span class="font-black text-white text-sm block">تجميعات الألعاب</span>
+                        <span class="text-[11px] text-sky-300">أداء عالٍ وفريمات مستقرة</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="filterCategory('workstation')" class="group relative h-36 rounded-2xl overflow-hidden border border-slate-800 hover:border-amber-500/60 text-right transition-all">
+                    <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=700&q=80"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x350/0f172a/f59e0b?text=Workstation';"
+                         alt="المونتاج والرندر" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+                    <div class="absolute bottom-3 right-3 left-3">
+                        <span class="font-black text-white text-sm block">المونتاج والرندر</span>
+                        <span class="text-[11px] text-amber-300">للمصممين وصناع المحتوى</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="filterCategory('budget')" class="group relative h-36 rounded-2xl overflow-hidden border border-slate-800 hover:border-emerald-500/60 text-right transition-all">
+                    <img src="https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?auto=format&fit=crop&w=700&q=80"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x350/0f172a/10b981?text=Budget+PC';"
+                         alt="تجميعات اقتصادية" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+                    <div class="absolute bottom-3 right-3 left-3">
+                        <span class="font-black text-white text-sm block">تجميعات اقتصادية</span>
+                        <span class="text-[11px] text-emerald-300">أفضل قيمة مقابل السعر</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="filterCategory('hardware')" class="group relative h-36 rounded-2xl overflow-hidden border border-slate-800 hover:border-indigo-500/60 text-right transition-all">
+                    <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=80"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x350/0f172a/818cf8?text=Hardware';"
+                         alt="قطع واكسسوارات" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+                    <div class="absolute bottom-3 right-3 left-3">
+                        <span class="font-black text-white text-sm block">قطع واكسسوارات</span>
+                        <span class="text-[11px] text-indigo-300">كروت شاشة، معالجات، شاشات</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- شبكة التجميعات وقطع الهاردوير -->
+    <section id="products" class="py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">التجميعات الجاهزة وقطع الهاردوير</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">صور حقيقية وأسعار دقيقة بالدولار الأمريكي والدينار العراقي</p>
+                </div>
+
+                <!-- أزرار التصفية -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-black bg-sky-500 text-slate-950 transition-all">الكل</button>
+                    <button type="button" data-filter="gaming" onclick="setFilter('gaming')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">ألعاب</button>
+                    <button type="button" data-filter="workstation" onclick="setFilter('workstation')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">مونتاج</button>
+                    <button type="button" data-filter="budget" onclick="setFilter('budget')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">اقتصادية</button>
+                    <button type="button" data-filter="hardware" onclick="setFilter('hardware')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">قطع واكسسوارات</button>
+                </div>
+            </div>
+
+            <!-- شبكة المنتجات -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- حالة عدم وجود نتائج -->
+            <div id="no-results" class="hidden text-center py-14 bg-slate-900/60 border border-slate-800 rounded-3xl space-y-3">
+                <i class="fa-solid fa-box-open text-3xl text-slate-500"></i>
+                <p class="text-sm font-bold text-slate-300">لا توجد منتجات مطابقة لبحثك أو الفلتر المحدد</p>
+                <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-black">إعادة ضبط الفلاتر</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- أداة صمّم تجميعتك المخصصة -->
+    <section id="builder" class="py-14 border-t border-slate-800/80 bg-slate-950/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-black text-amber-400 uppercase tracking-wider">مخصص لاحتياجك</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">صمّم تجميعتك خطوة بخطوة</h2>
+                <p class="text-xs sm:text-sm text-slate-400">اختر كل قطعة وسيتم حساب السعر الإجمالي بدقة بالدولار والدينار العراقي</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 glass-panel border border-slate-800 rounded-3xl p-6 space-y-4">
+                    <div>
+                        <label for="build-cpu" class="block text-xs font-bold text-slate-300 mb-1.5">1. المعالج (Processor)</label>
+                        <select id="build-cpu" onchange="updateBuilder()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white focus:border-sky-500 focus:outline-none">
+                            <option value="120" data-name="Intel Core i5-12400F">Intel Core i5-12400F — $120 (180,000 د.ع)</option>
+                            <option value="260" data-name="Intel Core i5-14600K" selected>Intel Core i5-14600K — $260 (390,000 د.ع)</option>
+                            <option value="390" data-name="Intel Core i7-14700K">Intel Core i7-14700K — $390 (585,000 د.ع)</option>
+                            <option value="430" data-name="AMD Ryzen 7 7800X3D">AMD Ryzen 7 7800X3D — $430 (645,000 د.ع)</option>
+                            <option value="550" data-name="Intel Core i9-14900K">Intel Core i9-14900K — $550 (825,000 د.ع)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="build-gpu" class="block text-xs font-bold text-slate-300 mb-1.5">2. كرت الشاشة (Graphics Card)</label>
+                        <select id="build-gpu" onchange="updateBuilder()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white focus:border-sky-500 focus:outline-none">
+                            <option value="260" data-name="RTX 3060 12GB">RTX 3060 12GB — $260 (390,000 د.ع)</option>
+                            <option value="305" data-name="RTX 4060 8GB">RTX 4060 8GB — $305 (457,500 د.ع)</option>
+                            <option value="630" data-name="RTX 4070 Super 12GB" selected>RTX 4070 Super 12GB — $630 (945,000 د.ع)</option>
+                            <option value="810" data-name="RTX 4070 Ti Super 16GB">RTX 4070 Ti Super 16GB — $810 (1,215,000 د.ع)</option>
+                            <option value="1040" data-name="RTX 4080 Super 16GB">RTX 4080 Super 16GB — $1,040 (1,560,000 د.ع)</option>
+                            <option value="1850" data-name="RTX 4090 24GB">RTX 4090 24GB — $1,850 (2,775,000 د.ع)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="build-ram" class="block text-xs font-bold text-slate-300 mb-1.5">3. الذاكرة العشوائية (RAM)</label>
+                        <select id="build-ram" onchange="updateBuilder()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white focus:border-sky-500 focus:outline-none">
+                            <option value="42" data-name="16GB DDR4 3200MHz">16GB DDR4 3200MHz — $42 (63,000 د.ع)</option>
+                            <option value="110" data-name="32GB DDR5 6000MHz RGB" selected>32GB DDR5 6000MHz RGB — $110 (165,000 د.ع)</option>
+                            <option value="215" data-name="64GB DDR5 6400MHz RGB">64GB DDR5 6400MHz RGB — $215 (322,500 د.ع)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="build-ssd" class="block text-xs font-bold text-slate-300 mb-1.5">4. التخزين السريع (NVMe SSD)</label>
+                        <select id="build-ssd" onchange="updateBuilder()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white focus:border-sky-500 focus:outline-none">
+                            <option value="42" data-name="512GB NVMe M.2">512GB NVMe M.2 — $42 (63,000 د.ع)</option>
+                            <option value="80" data-name="1TB NVMe Gen4" selected>1TB NVMe Gen4 — $80 (120,000 د.ع)</option>
+                            <option value="155" data-name="2TB NVMe Gen4 Pro">2TB NVMe Gen4 Pro — $155 (232,500 د.ع)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="build-case" class="block text-xs font-bold text-slate-300 mb-1.5">5. الصندوق والتبريد والباور (Case + Cooling + PSU)</label>
+                        <select id="build-case" onchange="updateBuilder()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white focus:border-sky-500 focus:outline-none">
+                            <option value="90" data-name="كيس RGB + باور 650W">كيس RGB + باور 650W — $90 (135,000 د.ع)</option>
+                            <option value="155" data-name="كيس بانوراما + تبريد مائي + باور 750W" selected>كيس بانوراما + تبريد مائي + باور 750W — $155 (232,500 د.ع)</option>
+                            <option value="275" data-name="كيس احترافي + تبريد 360mm + باور 1000W">كيس احترافي + تبريد 360mm + باور 1000W — $275 (412,500 د.ع)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 glass-panel border border-amber-500/30 rounded-3xl p-6 space-y-5 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h3 class="text-lg font-black text-white">ملخص التجميعة</h3>
+                        <span class="text-[11px] font-bold text-emerald-400">تركيب مجاني</span>
+                    </div>
+                    <ul id="builder-summary-list" class="space-y-3"></ul>
+
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-sm font-bold text-slate-300">التكلفة الإجمالية:</span>
+                        <div class="text-left">
+                            <span id="builder-total-price" class="text-2xl font-black text-sky-400 block">$0</span>
+                            <span id="builder-total-iqd" class="text-xs font-extrabold text-emerald-400 block">0 د.ع</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addCustomBuildToCart()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-sky-500 hover:from-amber-400 hover:to-sky-400 text-slate-950 font-black text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>إضافة التجميعة إلى السلة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة تفاصيل ومواصفات المنتج بالصورة الحقيقية -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between p-5 border-b border-slate-800 bg-slate-950">
+                <h3 id="modal-title" class="text-lg font-black text-white">تفاصيل المنتج</h3>
+                <button type="button" onclick="closeProductModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 space-y-4 max-h-[78vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- درج سلة المشتريات والدفع -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm">
+        <div class="fixed inset-y-0 left-0 max-w-md w-full bg-slate-900 border-r border-slate-800 shadow-2xl flex flex-col justify-between">
+            <div class="p-5 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-cart-shopping text-sky-400 text-lg"></i>
+                    <h3 class="text-lg font-black text-white">سلة المشتريات</h3>
+                </div>
+                <button type="button" onclick="toggleCart()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto flex-1 space-y-5">
+                <div id="cart-items-container" class="space-y-3"></div>
+
+                <button type="button" id="proceed-checkout-btn" onclick="showCheckoutForm()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-sm shadow-lg transition-all">
+                    إتمام الطلب والدفع
+                </button>
+
+                <!-- نموذج الدفع والتوصيل -->
+                <div id="checkout-form" class="hidden space-y-3.5 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 text-xs">
+                    <h4 class="text-sm font-black text-white">بيانات التوصيل والدفع</h4>
+
+                    <input type="text" id="cust-name" placeholder="الاسم الكامل *"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white focus:border-sky-500 focus:outline-none">
+
+                    <select id="cust-city" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white focus:border-sky-500 focus:outline-none">
+                        <option value="">اختر المحافظة *</option>
+                        <option value="بغداد">بغداد</option>
+                        <option value="البصرة">البصرة</option>
+                        <option value="نينوى (الموصل)">نينوى (الموصل)</option>
+                        <option value="أربيل">أربيل</option>
+                        <option value="السليمانية">السليمانية</option>
+                        <option value="دهوك">دهوك</option>
+                        <option value="النجف الأشرف">النجف الأشرف</option>
+                        <option value="كربلاء المقدسة">كربلاء المقدسة</option>
+                        <option value="بابل (الحلة)">بابل (الحلة)</option>
+                        <option value="الأنبار">الأنبار</option>
+                        <option value="ديالى">ديالى</option>
+                        <option value="ذي قار (الناصرية)">ذي قار (الناصرية)</option>
+                        <option value="صلاح الدين">صلاح الدين</option>
+                        <option value="واسط (الكوت)">واسط (الكوت)</option>
+                        <option value="ميسان (العمارة)">ميسان (العمارة)</option>
+                        <option value="الديوانية (القادسية)">الديوانية (القادسية)</option>
+                        <option value="المثنى (السماوة)">المثنى (السماوة)</option>
+                        <option value="كركوك">كركوك</option>
+                    </select>
+
+                    <input type="text" id="cust-address" placeholder="المنطقة / أقرب نقطة دالة *"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white focus:border-sky-500 focus:outline-none">
+
+                    <input type="tel" id="cust-phone" placeholder="رقم الهاتف / واتساب *"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white focus:border-sky-500 focus:outline-none">
+
+                    <div class="space-y-2 pt-1">
+                        <span class="font-bold text-slate-300 block">طريقة الدفع:</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="pay-btn-qicard" onclick="selectPaymentMethod('qicard')"
+                                class="p-2.5 rounded-xl border-2 border-amber-400 bg-gradient-to-br from-amber-500/20 to-blue-900/40 text-right transition-all flex flex-col justify-between gap-1 shadow-md">
+                                <span class="font-black text-amber-300 text-xs">بطاقة كي كارد</span>
+                                <span class="text-[10px] text-slate-300">QiCard / ماستركارد</span>
+                            </button>
+                            <button type="button" id="pay-btn-cod" onclick="selectPaymentMethod('cod')"
+                                class="p-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:border-slate-600 text-right transition-all flex flex-col justify-between gap-1">
+                                <span class="font-black text-emerald-300 text-xs">عند الاستلام</span>
+                                <span class="text-[10px] text-slate-300">دفع نقدي (COD)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="qicard-payment-panel" class="space-y-3 bg-slate-900/90 border border-amber-500/30 rounded-2xl p-3">
+                        <div class="rounded-2xl p-3.5 bg-gradient-to-br from-blue-900 via-indigo-950 to-amber-700/80 border border-amber-400/40 text-white shadow-lg space-y-3">
+                            <div class="flex items-center justify-between text-[10px] font-black">
+                                <span class="text-amber-300 tracking-wider">QiCard • MASTER</span>
+                                <span>HASSAN PC</span>
+                            </div>
+                            <div id="qi-card-preview-num" dir="ltr" class="font-mono text-sm sm:text-base tracking-widest text-center text-amber-100">
+                                •••• •••• •••• ••••
+                            </div>
+                            <div class="flex items-center justify-between text-[10px]">
+                                <div>
+                                    <span class="text-slate-300/80 block text-[9px]">CARD HOLDER</span>
+                                    <span id="qi-card-preview-name" class="font-bold uppercase">HASSAN PC CUSTOMER</span>
+                                </div>
+                                <div class="text-left">
+                                    <span class="text-slate-300/80 block text-[9px]">EXP</span>
+                                    <span id="qi-card-preview-exp" class="font-mono font-bold">MM/YY</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-[11px]">
+                            <button type="button" id="qi-sub-direct" onclick="selectQiSubMode('direct')"
+                                class="py-1.5 px-2 rounded-lg bg-amber-500 text-slate-950 font-black transition-all">
+                                بيانات البطاقة
+                            </button>
+                            <button type="button" id="qi-sub-transfer" onclick="selectQiSubMode('transfer')"
+                                class="py-1.5 px-2 rounded-lg text-slate-400 hover:text-white transition-all">
+                                تحويل للمتجر
+                            </button>
+                        </div>
+
+                        <div id="qi-direct-fields" class="space-y-2">
+                            <input type="text" id="qi-card-number" dir="ltr" oninput="formatQiCardNumber(this)" placeholder="0000 0000 0000 0000"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white font-mono text-xs focus:border-amber-400 focus:outline-none">
+                            <input type="text" id="qi-card-holder" oninput="updateQiCardPreview()" placeholder="الاسم المكتوب على البطاقة"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white text-xs focus:border-amber-400 focus:outline-none">
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" id="qi-card-expiry" dir="ltr" oninput="formatQiExpiry(this)" placeholder="MM/YY"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white font-mono text-xs focus:border-amber-400 focus:outline-none">
+                                <input type="password" id="qi-card-cvv" dir="ltr" maxlength="4" placeholder="CVV"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white font-mono text-xs focus:border-amber-400 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div id="qi-transfer-fields" class="hidden space-y-2">
+                            <div class="flex items-center justify-between bg-slate-950 border border-slate-700 rounded-xl p-2">
+                                <span dir="ltr" class="font-mono text-xs text-amber-300 font-bold">7110 4829 1039 5820</span>
+                                <button type="button" onclick="copyStoreQiNumber()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-[10px]">
+                                    نسخ الرقم
+                                </button>
+                            </div>
+                            <input type="text" id="qi-receipt-id" placeholder="أدخل رقم الوصل أو رقم العملية *"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white text-xs focus:border-amber-400 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <textarea id="cust-notes" rows="2" placeholder="ملاحظات إضافية (اختياري)..."
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white focus:border-sky-500 focus:outline-none resize-none"></textarea>
+
+                    <div id="order-confirmation-box" class="hidden bg-emerald-950/50 border border-emerald-500/40 rounded-xl p-3 text-emerald-200 flex items-center justify-between">
+                        <span class="font-bold">تم تجهيز الطلب:</span>
+                        <span id="order-ref-badge" dir="ltr" class="font-mono font-black text-emerald-300"></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="sendOrderViaWhatsApp()" class="py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>إرسال عبر واتساب</span>
+                        </button>
+                        <button type="button" onclick="copyOrderDetails()" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>نسخ تفاصيل الطلب</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cart-footer" class="hidden p-5 border-t border-slate-800 bg-slate-950 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-slate-300">الإجمالي الكلي:</span>
+                    <div class="text-left">
+                        <span id="cart-total" class="text-xl font-black text-sky-400 block">$0</span>
+                        <span id="cart-total-iqd" class="text-xs font-extrabold text-emerald-400 block">0 د.ع</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة مشاركة وتثبيت المتجر -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-sky-500/40 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between p-5 border-b border-slate-800 bg-slate-950">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-share-nodes text-sky-400 text-lg"></i>
+                    <h3 class="text-base sm:text-lg font-black text-white">مشاركة وتثبيت متجر حسن محمد</h3>
+                </div>
+                <button type="button" onclick="closeShareModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto text-xs">
+                <div class="space-y-1.5">
+                    <label class="font-bold text-slate-300 block">رابط المتجر المنشور أونلاين:</label>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="share-current-url" dir="ltr"
+                            placeholder="https://your-site.netlify.app"
+                            class="flex-1 bg-slate-950 border border-slate-700 focus:border-sky-500 rounded-xl px-3 py-2 text-xs text-sky-300 font-mono focus:outline-none">
+                        <button type="button" onclick="saveOnlineStoreUrl()"
+                            class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition-all shrink-0">
+                            حفظ الرابط
+                        </button>
+                        <button type="button" onclick="copyCurrentStoreUrl()"
+                            class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black transition-all shrink-0">
+                            نسخ
+                        </button>
+                    </div>
+                    <p id="share-link-hint" class="text-[11px] text-slate-400 leading-relaxed"></p>
+                </div>
+
+                <!-- نشر أونلاين سريع (Netlify Drop / GitHub) -->
+                <div class="bg-gradient-to-br from-sky-950/60 via-slate-950 to-amber-950/40 border border-sky-500/30 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-black text-white text-xs">نشر الموقع أونلاين بخطوتين (مجاني):</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">دقيقة واحدة</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">
+                        1) اضغط <strong>تحميل index.html</strong>. &nbsp; 2) اسحب الملف وأفلته في <strong>Netlify Drop</strong> ليصبح لديك رابط أونلاين يعمل عند أي شخص فوراً.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer"
+                            class="py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-[11px] text-center transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>رفع على Netlify Drop</span>
+                        </a>
+                        <a href="https://github.com/new" target="_blank" rel="noopener noreferrer"
+                            class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-[11px] text-center transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-github"></i>
+                            <span>رفع على GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button type="button" onclick="openStoreInNewTab()" class="p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-sky-300 font-bold flex flex-col items-center gap-1">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-base"></i>
+                        <span>فتح أونلاين</span>
+                    </button>
+                    <button type="button" onclick="shareViaWhatsApp()" class="p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-emerald-400 font-bold flex flex-col items-center gap-1">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>واتساب</span>
+                    </button>
+                    <button type="button" onclick="shareViaTelegram()" class="p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-blue-400 font-bold flex flex-col items-center gap-1">
+                        <i class="fa-brands fa-telegram text-base"></i>
+                        <span>تيليغرام</span>
+                    </button>
+                    <button type="button" onclick="nativeSystemShare()" class="p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-amber-400 font-bold flex flex-col items-center gap-1">
+                        <i class="fa-solid fa-share text-base"></i>
+                        <span>مشاركة</span>
+                    </button>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-black text-white">تثبيت كتطبيق على الجهاز (PWA)</span>
+                        <button type="button" onclick="triggerAppInstall()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px]">
+                            تثبيت الآن
+                        </button>
+                    </div>
+                    <p id="install-status-text" class="text-[11px] text-slate-400 leading-relaxed">
+                        يمكنك تثبيت المتجر كتطبيق مستقل على أندرويد، آيفون، أو سطح المكتب.
+                    </p>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-black text-white">تحميل ملف المتجر أو بناء APK</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="directDownloadStoreFile()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 border border-sky-500/40 font-black text-[11px]">
+                                تحميل index.html
+                            </button>
+                            <button type="button" onclick="openApkBuilderFlow()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-500/40 font-black text-[11px]">
+                                PWABuilder
+                            </button>
+                        </div>
+                    </div>
+                    <div id="download-fallback-box" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl p-2">
+                        إذا لم يبدأ التنزيل تلقائياً داخل المعاينة، اضغط «تبويب جديد» ثم احفظ الصفحة بـ Ctrl+S.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-black text-white">حسن محمد | HASSAN PC STORE</span>
+                <span>•</span>
+                <span>الدعم الفني وواتساب: <strong dir="ltr" class="text-sky-400">07738325031</strong></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button type="button" onclick="toggleSupportModal('chat')" class="hover:text-sky-400 font-bold">الدعم الفني</button>
+                <button type="button" onclick="toggleSupportModal('inbox')" class="hover:text-amber-400 font-bold">وارد الإدارة</button>
+                <button type="button" onclick="openShareModal()" class="hover:text-emerald-400 font-bold">مشاركة المتجر</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- كود JavaScript التفاعلي -->
+    <script>
+        const STORE_WHATSAPP_NUMBER = "9647738325031";
+        const STORE_QICARD_NUMBER = "7110 4829 1039 5820";
+        const SUPPORT_ADMIN_PIN = "07738325031";
+        const EXCHANGE_RATE = 1500;
+        const SAVED_ONLINE_URL_KEY = "hassan_pc_online_url";
+        let currentCurrency = 'USD';
+        let currentFilter = 'all';
+        let isSupportAdminUnlocked = sessionStorage.getItem('hassan_pc_admin_unlocked') === 'true';
+        let searchQuery = '';
+        let selectedPaymentMethod = 'qicard';
+        let qiSubMode = 'direct';
+        let lastOrderRef = '';
+        let deferredInstallPrompt = null;
+        let supportMessages = JSON.parse(localStorage.getItem('hassan_pc_support_msgs')) || [
+            {
+                sender: 'support',
+                author: 'حسن محمد — الدعم الفني',
+                text: 'أهلاً بك في الدعم الفني لمتجر حسن محمد للبي سي! اكتب رسالتك أو استفسارك وسأقوم بالرد عليك في أقرب وقت.',
+                time: 'الآن'
+            }
+        ];
+        let supportTickets = JSON.parse(localStorage.getItem('hassan_pc_support_tickets')) || [];
+        let activeSupportTab = 'chat';
+
+        const products = [
+            {
+                id: 1,
+                name: "تجميعة الوحش HM-900",
+                category: "gaming",
+                subCategory: "gaming",
+                badge: "الأكثر مبيعاً",
+                badgeColor: "bg-amber-500 text-slate-950",
+                priceUSD: 3450,
+                rating: 5.0,
+                image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "Core i9-14900K • RTX 4090 24GB • 64GB DDR5 • 2TB NVMe",
+                fullSpecs: {
+                    "المعالج": "Intel Core i9-14900K (24 Cores, up to 6.0GHz)",
+                    "كرت الشاشة": "NVIDIA GeForce RTX 4090 24GB GDDR6X",
+                    "اللوحة الأم": "ASUS ROG Strix Z790-F Gaming WiFi II",
+                    "الرام": "64GB (2x32GB) DDR5 6400MHz RGB",
+                    "التخزين": "2TB Samsung 990 Pro NVMe Gen4",
+                    "التبريد والباور": "تبريد مائي 360mm LCD + باور 1000W ATX 3.0"
+                }
+            },
+            {
+                id: 2,
+                name: "تجميعة الأداء الفائق HM-700",
+                category: "gaming",
+                subCategory: "gaming",
+                badge: "2K Ultra",
+                badgeColor: "bg-sky-500 text-slate-950",
+                priceUSD: 1380,
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "Core i5-14600K • RTX 4070 Super 12GB • 32GB DDR5 • 1TB NVMe",
+                fullSpecs: {
+                    "المعالج": "Intel Core i5-14600K (14 Cores)",
+                    "كرت الشاشة": "NVIDIA GeForce RTX 4070 Super 12GB",
+                    "اللوحة الأم": "MSI PRO B760M-A WiFi DDR5",
+                    "الرام": "32GB (2x16GB) DDR5 6000MHz RGB",
+                    "التخزين": "1TB Kingston KC3000 NVMe Gen4",
+                    "التبريد والباور": "تبريد مائي 240mm + باور 750W Gold"
+                }
+            },
+            {
+                id: 3,
+                name: "تجميعة المونتاج والرندر HM-Studio",
+                category: "workstation",
+                subCategory: "workstation",
+                badge: "للمصممين",
+                badgeColor: "bg-indigo-500 text-white",
+                priceUSD: 2150,
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "Core i7-14700K • RTX 4080 Super 16GB • 64GB DDR5 • 2TB NVMe",
+                fullSpecs: {
+                    "المعالج": "Intel Core i7-14700K (20 Cores)",
+                    "كرت الشاشة": "NVIDIA GeForce RTX 4080 Super 16GB",
+                    "اللوحة الأم": "Gigabyte Z790 AORUS Elite AX",
+                    "الرام": "64GB DDR5 6000MHz",
+                    "التخزين": "2TB NVMe Gen4 Pro (7400MB/s)",
+                    "التبريد والباور": "تبريد مائي 360mm + باور 850W Gold"
+                }
+            },
+            {
+                id: 4,
+                name: "تجميعة بغداد الاقتصادية HM-Eco",
+                category: "budget",
+                subCategory: "budget",
+                badge: "الأكثر طلباً",
+                badgeColor: "bg-emerald-500 text-slate-950",
+                priceUSD: 650,
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "Core i5-12400F • RTX 4060 8GB • 16GB DDR4 • 1TB NVMe",
+                fullSpecs: {
+                    "المعالج": "Intel Core i5-12400F (6 Cores / 12 Threads)",
+                    "كرت الشاشة": "NVIDIA GeForce RTX 4060 8GB GDDR6",
+                    "اللوحة الأم": "ASUS Prime H610M-K / B660M",
+                    "الرام": "16GB (2x8GB) DDR4 3200MHz RGB",
+                    "التخزين": "1TB NVMe M.2 SSD",
+                    "التبريد والباور": "مبرد هوائي RGB + باور 650W Bronze"
+                }
+            },
+            {
+                id: 5,
+                name: "تجميعة النخبة HM-Ryzen X3D",
+                category: "gaming",
+                subCategory: "gaming",
+                badge: "فريمات خرافية",
+                badgeColor: "bg-rose-500 text-white",
+                priceUSD: 1850,
+                rating: 5.0,
+                image: "https://images.unsplash.com/photo-1600861194942-f883de0dfe96?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "Ryzen 7 7800X3D • RTX 4070 Ti Super 16GB • 32GB DDR5 • 2TB NVMe",
+                fullSpecs: {
+                    "المعالج": "AMD Ryzen 7 7800X3D (3D V-Cache)",
+                    "كرت الشاشة": "NVIDIA GeForce RTX 4070 Ti Super 16GB",
+                    "اللوحة الأم": "MSI MAG B650 Tomahawk WiFi",
+                    "الرام": "32GB DDR5 6000MHz CL30",
+                    "التخزين": "2TB NVMe Gen4",
+                    "التبريد والباور": "تبريد مائي 360mm + باور 850W Gold"
+                }
+            },
+            {
+                id: 6,
+                name: "تجميعة البداية الذكية HM-Start",
+                category: "budget",
+                subCategory: "budget",
+                badge: "سعر اقتصادي",
+                badgeColor: "bg-teal-500 text-slate-950",
+                priceUSD: 575,
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "Core i5-12400F • RTX 3060 12GB • 16GB DDR4 • 512GB NVMe",
+                fullSpecs: {
+                    "المعالج": "Intel Core i5-12400F",
+                    "كرت الشاشة": "NVIDIA GeForce RTX 3060 12GB GDDR6",
+                    "اللوحة الأم": "MSI PRO H610M-E",
+                    "الرام": "16GB DDR4 3200MHz",
+                    "التخزين": "512GB NVMe M.2 SSD",
+                    "الباور والكيس": "كيس قيمنق 4 مراوح + باور 600W"
+                }
+            },
+            {
+                id: 7,
+                name: "كرت شاشة ASUS TUF RTX 4070 Super 12GB",
+                category: "hardware",
+                subCategory: "gpu",
+                badge: "ضمان سنتين",
+                badgeColor: "bg-blue-500 text-white",
+                priceUSD: 630,
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "12GB GDDR6X • 3 مراوح تبريد • دعم DLSS 3.5",
+                fullSpecs: {
+                    "المعالج الرسومي": "NVIDIA GeForce RTX 4070 Super",
+                    "حجم الذاكرة": "12GB GDDR6X 192-bit",
+                    "نظام التبريد": "3 مراوح Axial-tech صامتة",
+                    "المنافذ": "2x HDMI 2.1a, 3x DisplayPort 1.4a",
+                    "الضمان": "سنتان ضمان استبدال"
+                }
+            },
+            {
+                id: 8,
+                name: "معالج AMD Ryzen 7 7800X3D",
+                category: "hardware",
+                subCategory: "cpu",
+                badge: "أفضل معالج ألعاب",
+                badgeColor: "bg-orange-500 text-white",
+                priceUSD: 430,
+                rating: 5.0,
+                image: "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "8 أنوية • 16 مسار • كاش 104MB • تردد 5.0GHz",
+                fullSpecs: {
+                    "عدد الأنوية": "8 Cores / 16 Threads",
+                    "التردد الأقصى": "Up to 5.0 GHz",
+                    "الذاكرة المخبأة": "104MB Total Cache (3D V-Cache)",
+                    "المقبس": "Socket AM5",
+                    "استهلاك الطاقة": "120W TDP"
+                }
+            },
+            {
+                id: 9,
+                name: "معالج Intel Core i5-14600K Box",
+                category: "hardware",
+                subCategory: "cpu",
+                badge: "الأكثر مبيعاً",
+                badgeColor: "bg-sky-500 text-slate-950",
+                priceUSD: 260,
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "14 نواة • 20 مسار • تردد 5.3GHz • LGA1700",
+                fullSpecs: {
+                    "عدد الأنوية": "14 Cores (6P + 8E) / 20 Threads",
+                    "التردد الأقصى": "Up to 5.3 GHz",
+                    "المقبس": "Intel LGA1700",
+                    "الضمان": "سنتان ضمان حقيقي"
+                }
+            },
+            {
+                id: 10,
+                name: "شاشة قيمنق 27 بوصة 240Hz Fast IPS",
+                category: "hardware",
+                subCategory: "accessories",
+                badge: "1ms الاستجابة",
+                badgeColor: "bg-cyan-500 text-slate-950",
+                priceUSD: 270,
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "دقة 2K QHD • معدل تحديث 240Hz • G-Sync",
+                fullSpecs: {
+                    "حجم الشاشة": "27 Inch Flat Fast IPS",
+                    "الدقة": "2560 x 1440 (2K QHD)",
+                    "معدل التحديث": "240Hz حقيقي",
+                    "زمن الاستجابة": "1ms GTG",
+                    "التقنيات": "HDR400 + NVIDIA G-Sync Compatible"
+                }
+            },
+            {
+                id: 11,
+                name: "كرت شاشة MSI Ventus RTX 4060 8GB OC",
+                category: "hardware",
+                subCategory: "gpu",
+                badge: "DLSS 3",
+                badgeColor: "bg-indigo-500 text-white",
+                priceUSD: 305,
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "8GB GDDR6 • مروحتان TORX 4.0 • مثالي لـ 1080p",
+                fullSpecs: {
+                    "المعالج الرسومي": "NVIDIA GeForce RTX 4060",
+                    "حجم الذاكرة": "8GB GDDR6 128-bit",
+                    "نظام التبريد": "مروحتان TORX Fan 4.0",
+                    "استهلاك الطاقة": "115W TDP (باور 550W فأعلى)",
+                    "الضمان": "سنتان ضمان حقيقي"
+                }
+            },
+            {
+                id: 12,
+                name: "رامات Corsair Vengeance 32GB DDR5 6000MHz",
+                category: "hardware",
+                subCategory: "accessories",
+                badge: "CL30 RGB",
+                badgeColor: "bg-purple-500 text-white",
+                priceUSD: 110,
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=900&q=85",
+                shortSpecs: "قطعتان (2x16GB) • تردد 6000MHz • إضاءة iCUE RGB",
+                fullSpecs: {
+                    "السعة الإجمالية": "32GB (2x16GB) Dual Channel",
+                    "النوع والتردد": "DDR5 6000MHz CL30",
+                    "التوافق": "دعم Intel XMP 3.0 و AMD EXPO",
+                    "الإضاءة": "إضاءة RGB قابلة للتحكم عبر iCUE"
+                }
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('hassan_pc_cart')) || [];
+
+        function getExactIQD(usdAmount) {
+            return Math.round(usdAmount * EXCHANGE_RATE);
+        }
+
+        function formatUSD(usdAmount) {
+            return '$' + Number(usdAmount).toLocaleString('en-US');
+        }
+
+        function formatIQD(usdAmount) {
+            return getExactIQD(usdAmount).toLocaleString('en-US') + ' د.ع';
+        }
+
+        function formatPrice(usdAmount) {
+            return currentCurrency === 'USD' ? formatUSD(usdAmount) : formatIQD(usdAmount);
+        }
+
+        function formatDualPriceHtml(usdAmount, mainClass = 'text-xl font-black text-white', subClass = 'text-xs font-extrabold text-emerald-400') {
+            if (currentCurrency === 'USD') {
+                return `
+                    <span class="${mainClass} block">${formatUSD(usdAmount)}</span>
+                    <span class="${subClass} block mt-0.5">${formatIQD(usdAmount)}</span>
+                `;
+            }
+            return `
+                <span class="${mainClass} block">${formatIQD(usdAmount)}</span>
+                <span class="${subClass} block mt-0.5">${formatUSD(usdAmount)}</span>
+            `;
+        }
+
+        function refreshDualPriceElements() {
+            document.querySelectorAll('.price-display').forEach(el => {
+                const usd = parseFloat(el.getAttribute('data-usd'));
+                if (!Number.isNaN(usd)) {
+                    el.textContent = formatPrice(usd);
+                }
+            });
+            document.querySelectorAll('.price-sub-display').forEach(el => {
+                const usd = parseFloat(el.getAttribute('data-usd'));
+                if (!Number.isNaN(usd)) {
+                    el.textContent = currentCurrency === 'USD' ? formatIQD(usd) : formatUSD(usd);
+                }
+            });
+        }
+
+        function toggleCurrency() {
+            currentCurrency = currentCurrency === 'USD' ? 'IQD' : 'USD';
+            document.getElementById('currency-label').textContent = currentCurrency === 'USD' ? 'USD ($)' : 'IQD (د.ع)';
+
+            refreshDualPriceElements();
+            renderProducts();
+            updateBuilder();
+            renderCart();
+            showToast(`تم تقديم ${currentCurrency === 'USD' ? 'الدولار الأمريكي ($)' : 'الدينار العراقي (د.ع)'} مع عرض العملتين معاً`, 'info');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = products.filter(p => {
+                const matchesFilter = currentFilter === 'all' ||
+                                      p.category === currentFilter ||
+                                      p.subCategory === currentFilter;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      p.shortSpecs.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                if (noResults) noResults.classList.remove('hidden');
+                return;
+            } else if (noResults) {
+                noResults.classList.add('hidden');
+            }
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/90 border border-slate-800 rounded-3xl overflow-hidden flex flex-col justify-between product-card";
+                const fallbackUrl = `https://placehold.co/800x520/0f172a/38bdf8?text=${encodeURIComponent(product.name)}`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-52 bg-slate-950 overflow-hidden border-b border-slate-800/80">
+                            <img src="${product.image}"
+                                 onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                                 alt="${product.name}"
+                                 class="product-img w-full h-full object-cover object-center">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/20"></div>
+                            <span class="absolute top-3 right-3 ${product.badgeColor} text-[11px] font-black px-3 py-1 rounded-full shadow-lg">
+                                ${product.badge}
+                            </span>
+                            <span class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur border border-white/10 text-amber-400 text-xs font-black flex items-center gap-1">
+                                <i class="fa-solid fa-star text-[10px]"></i> ${product.rating}
+                            </span>
+                        </div>
+
+                        <div class="p-5 space-y-2">
+                            <span class="text-xs text-sky-400 font-bold block">${getCategoryLabel(product.category)}</span>
+                            <h3 class="text-lg font-black text-white leading-snug line-clamp-1" title="${product.name}">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                ${product.shortSpecs}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 pt-0 space-y-3">
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-slate-500 block">السعر المعتمد</span>
+                                ${formatDualPriceHtml(product.priceUSD, 'text-lg font-black text-white', 'text-xs font-extrabold text-emerald-400')}
+                            </div>
+                            <button onclick="openProductModal(${product.id})" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors shrink-0">
+                                المواصفات
+                            </button>
+                        </div>
+                        <button onclick="addToCartById(${product.id})" class="w-full py-3 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-slate-950 border border-sky-500/30 font-black text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>أضف إلى السلة</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function getCategoryLabel(cat) {
+            const labels = {
+                gaming: 'تجميعة ألعاب',
+                workstation: 'تجميعة عمل ومونتاج',
+                budget: 'تجميعة اقتصادية',
+                hardware: 'قطع واكسسوارات'
+            };
+            return labels[cat] || 'منتج تقني';
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === filter) {
+                    btn.className = "filter-btn active px-4 py-2 rounded-xl text-sm font-black bg-sky-500 text-slate-950 transition-all";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all";
+                }
+            });
+            renderProducts();
+        }
+
+        function filterCategory(cat) {
+            setFilter(cat);
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            const navSearchEl = document.getElementById('nav-search');
+            const mobileSearchEl = document.getElementById('mobile-search');
+            if (navSearchEl) navSearchEl.value = '';
+            if (mobileSearchEl) mobileSearchEl.value = '';
+            setFilter('all');
+        }
+
+        const navSearchInput = document.getElementById('nav-search');
+        if (navSearchInput) {
+            navSearchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderProducts();
+            });
+        }
+
+        const mobileSearchInput = document.getElementById('mobile-search');
+        if (mobileSearchInput) {
+            mobileSearchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderProducts();
+            });
+        }
+
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const titleEl = document.getElementById('modal-title');
+            const bodyEl = document.getElementById('modal-body');
+            if (!titleEl || !bodyEl) return;
+
+            const fallbackUrl = `https://placehold.co/800x450/0f172a/38bdf8?text=${encodeURIComponent(product.name)}`;
+            titleEl.textContent = product.name;
+            const specsHtml = Object.entries(product.fullSpecs).map(([key, val]) => `
+                <div class="flex flex-col sm:flex-row sm:justify-between py-2.5 border-b border-slate-800 text-sm gap-1">
+                    <span class="text-slate-400 font-bold">${key}:</span>
+                    <span class="text-white font-semibold text-left sm:text-right">${val}</span>
+                </div>
+            `).join('');
+
+            bodyEl.innerHTML = `
+                <div class="h-52 rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+                    <img src="${product.image}"
+                         onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                         alt="${product.name}"
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between bg-slate-950 p-4 rounded-2xl border border-slate-800 gap-3">
+                    <div>
+                        <span class="text-xs text-sky-400 font-bold">${getCategoryLabel(product.category)}</span>
+                        <div class="mt-1">${formatDualPriceHtml(product.priceUSD, 'text-2xl font-black text-white', 'text-sm font-extrabold text-emerald-400')}</div>
+                    </div>
+                    <button onclick="addToCartById(${product.id}); closeProductModal();" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-all flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>أضف للسلة</span>
+                    </button>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-amber-400 mb-2">المواصفات الفنية الكاملة:</h4>
+                    <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800/80">
+                        ${specsHtml}
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('product-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function updateBuilder() {
+            const cpuSel = document.getElementById('build-cpu');
+            const gpuSel = document.getElementById('build-gpu');
+            const ramSel = document.getElementById('build-ram');
+            const ssdSel = document.getElementById('build-ssd');
+            const caseSel = document.getElementById('build-case');
+            if (!cpuSel || !gpuSel || !ramSel || !ssdSel || !caseSel) return;
+
+            const items = [
+                { label: 'المعالج', name: cpuSel.options[cpuSel.selectedIndex].dataset.name, price: parseFloat(cpuSel.value) },
+                { label: 'كرت الشاشة', name: gpuSel.options[gpuSel.selectedIndex].dataset.name, price: parseFloat(gpuSel.value) },
+                { label: 'الرام', name: ramSel.options[ramSel.selectedIndex].dataset.name, price: parseFloat(ramSel.value) },
+                { label: 'التخزين', name: ssdSel.options[ssdSel.selectedIndex].dataset.name, price: parseFloat(ssdSel.value) },
+                { label: 'الصندوق والباور', name: caseSel.options[caseSel.selectedIndex].dataset.name, price: parseFloat(caseSel.value) }
+            ];
+
+            const totalUSD = items.reduce((sum, item) => sum + item.price, 0);
+
+            const listEl = document.getElementById('builder-summary-list');
+            if (listEl) {
+                listEl.innerHTML = items.map(item => `
+                    <li class="flex items-start justify-between gap-2 pb-2 border-b border-slate-800/70">
+                        <div>
+                            <span class="text-xs text-slate-500 block">${item.label}</span>
+                            <span class="font-bold text-slate-200 text-xs">${item.name}</span>
+                        </div>
+                        <div class="text-left shrink-0">
+                            <span class="text-sky-400 font-bold text-xs block">${formatUSD(item.price)}</span>
+                            <span class="text-emerald-400 font-bold text-[11px] block">${formatIQD(item.price)}</span>
+                        </div>
+                    </li>
+                `).join('');
+            }
+
+            const totalMainEl = document.getElementById('builder-total-price');
+            const totalSubEl = document.getElementById('builder-total-iqd');
+            if (totalMainEl) {
+                totalMainEl.textContent = currentCurrency === 'USD' ? formatUSD(totalUSD) : formatIQD(totalUSD);
+            }
+            if (totalSubEl) {
+                totalSubEl.textContent = currentCurrency === 'USD' ? formatIQD(totalUSD) : formatUSD(totalUSD);
+            }
+        }
+
+        function addCustomBuildToCart() {
+            const cpuSel = document.getElementById('build-cpu');
+            const gpuSel = document.getElementById('build-gpu');
+            const ramSel = document.getElementById('build-ram');
+            const ssdSel = document.getElementById('build-ssd');
+            const caseSel = document.getElementById('build-case');
+            if (!cpuSel || !gpuSel || !ramSel || !ssdSel || !caseSel) return;
+
+            const totalUSD = parseFloat(cpuSel.value) + parseFloat(gpuSel.value) + parseFloat(ramSel.value) + parseFloat(ssdSel.value) + parseFloat(caseSel.value);
+            const cpuName = cpuSel.options[cpuSel.selectedIndex].dataset.name;
+            const gpuName = gpuSel.options[gpuSel.selectedIndex].dataset.name;
+
+            const customItem = {
+                id: 'custom-' + Date.now(),
+                name: `تجميعة خاصة (${cpuName} + ${gpuName})`,
+                priceUSD: totalUSD,
+                qty: 1
+            };
+
+            cart.push(customItem);
+            saveAndRenderCart();
+            showToast('تمت إضافة تجميعتك المخصصة إلى السلة بنجاح!', 'success');
+            toggleCart();
+        }
+
+        function addToCartById(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    priceUSD: product.priceUSD,
+                    qty: 1
+                });
+            }
+
+            saveAndRenderCart();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`, 'success');
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveAndRenderCart();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            saveAndRenderCart();
+        }
+
+        function saveAndRenderCart() {
+            lastOrderRef = '';
+            const confirmBox = document.getElementById('order-confirmation-box');
+            if (confirmBox) confirmBox.classList.add('hidden');
+            localStorage.setItem('hassan_pc_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const footer = document.getElementById('cart-footer');
+            if (!container || !footer) return;
+
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            if (badge) badge.textContent = totalCount;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-500 flex items-center justify-center text-2xl mb-3">
+                            <i class="fa-solid fa-cart-arrow-down"></i>
+                        </div>
+                        <h4 class="text-white font-bold">سلة المشتريات فارغة</h4>
+                        <p class="text-xs text-slate-400 mt-1">تصفح التجميعات والقطع وأضف ما يعجبك</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            let totalUSD = 0;
+
+            container.innerHTML = cart.map((item, idx) => {
+                totalUSD += item.priceUSD * item.qty;
+                return `
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div class="flex-1">
+                            <h4 class="text-sm font-bold text-white leading-snug">${item.name}</h4>
+                            <div class="mt-1">${formatDualPriceHtml(item.priceUSD, 'text-xs font-black text-sky-400', 'text-[11px] font-bold text-emerald-400')}</div>
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-900 rounded-xl p-1 border border-slate-800">
+                            <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-300 font-bold">-</button>
+                            <span class="text-xs font-black text-white w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-lg hover:bg-slate-800 text-sky-400 font-bold">+</button>
+                        </div>
+                        <button onclick="removeCartItem(${idx})" class="text-slate-500 hover:text-rose-400 p-1.5 transition-colors" title="حذف">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const cartTotalMainEl = document.getElementById('cart-total');
+            const cartTotalSubEl = document.getElementById('cart-total-iqd');
+            if (cartTotalMainEl) {
+                cartTotalMainEl.textContent = currentCurrency === 'USD' ? formatUSD(totalUSD) : formatIQD(totalUSD);
+            }
+            if (cartTotalSubEl) {
+                cartTotalSubEl.textContent = currentCurrency === 'USD' ? formatIQD(totalUSD) : formatUSD(totalUSD);
+            }
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+            document.getElementById('checkout-form').classList.add('hidden');
+            document.getElementById('proceed-checkout-btn').classList.remove('hidden');
+        }
+
+        function showCheckoutForm() {
+            document.getElementById('checkout-form').classList.remove('hidden');
+            document.getElementById('proceed-checkout-btn').classList.add('hidden');
+            document.getElementById('order-confirmation-box').classList.add('hidden');
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            const btnQi = document.getElementById('pay-btn-qicard');
+            const btnCod = document.getElementById('pay-btn-cod');
+            const qiPanel = document.getElementById('qicard-payment-panel');
+
+            if (method === 'qicard') {
+                btnQi.className = "p-2.5 rounded-xl border-2 border-amber-400 bg-gradient-to-br from-amber-500/20 to-blue-900/40 text-right transition-all flex flex-col justify-between gap-1 shadow-md";
+                btnCod.className = "p-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:border-slate-600 text-right transition-all flex flex-col justify-between gap-1";
+                qiPanel.classList.remove('hidden');
+            } else {
+                btnCod.className = "p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/15 text-right transition-all flex flex-col justify-between gap-1 shadow-md";
+                btnQi.className = "p-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:border-slate-600 text-right transition-all flex flex-col justify-between gap-1";
+                qiPanel.classList.add('hidden');
+            }
+        }
+
+        function selectQiSubMode(mode) {
+            qiSubMode = mode;
+            const btnDirect = document.getElementById('qi-sub-direct');
+            const btnTransfer = document.getElementById('qi-sub-transfer');
+            const directFields = document.getElementById('qi-direct-fields');
+            const transferFields = document.getElementById('qi-transfer-fields');
+
+            if (mode === 'direct') {
+                btnDirect.className = "py-1.5 px-2 rounded-lg bg-amber-500 text-slate-950 font-black transition-all";
+                btnTransfer.className = "py-1.5 px-2 rounded-lg text-slate-400 hover:text-white transition-all";
+                directFields.classList.remove('hidden');
+                transferFields.classList.add('hidden');
+            } else {
+                btnTransfer.className = "py-1.5 px-2 rounded-lg bg-amber-500 text-slate-950 font-black transition-all";
+                btnDirect.className = "py-1.5 px-2 rounded-lg text-slate-400 hover:text-white transition-all";
+                transferFields.classList.remove('hidden');
+                directFields.classList.add('hidden');
+            }
+        }
+
+        function formatQiCardNumber(input) {
+            let digits = input.value.replace(/\D/g, '').substring(0, 16);
+            let formatted = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+            input.value = formatted;
+
+            const preview = document.getElementById('qi-card-preview-num');
+            if (digits.length === 0) {
+                preview.textContent = '•••• •••• •••• ••••';
+            } else {
+                let padded = digits.padEnd(16, '•');
+                preview.textContent = padded.replace(/(.{4})(?=.)/g, '$1 ');
+            }
+        }
+
+        function formatQiExpiry(input) {
+            let digits = input.value.replace(/\D/g, '').substring(0, 4);
+            if (digits.length >= 3) {
+                input.value = digits.substring(0, 2) + '/' + digits.substring(2);
+            } else {
+                input.value = digits;
+            }
+            document.getElementById('qi-card-preview-exp').textContent = input.value || 'MM/YY';
+        }
+
+        function updateQiCardPreview() {
+            const holder = document.getElementById('qi-card-holder').value.trim();
+            document.getElementById('qi-card-preview-name').textContent = holder || 'HASSAN PC CUSTOMER';
+        }
+
+        function copyStoreQiNumber() {
+            copyTextFallback(STORE_QICARD_NUMBER.replace(/\s+/g, ''), 'تم نسخ رقم بطاقة كي كارد المتجر: ' + STORE_QICARD_NUMBER);
+        }
+
+        function generateOrderRef() {
+            if (!lastOrderRef) {
+                const rand = Math.floor(1000 + Math.random() * 9000);
+                lastOrderRef = `HM-${rand}`;
+            }
+            return lastOrderRef;
+        }
+
+        function buildOrderMessageText() {
+            const name = document.getElementById('cust-name').value.trim();
+            const city = document.getElementById('cust-city').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const notes = document.getElementById('cust-notes').value.trim();
+
+            if (!name || !city || !address || !phone) {
+                showToast('يرجى ملء الاسم، المحافظة، العنوان، ورقم الهاتف أولاً', 'error');
+                return null;
+            }
+
+            let paymentSummaryText = '';
+            if (selectedPaymentMethod === 'qicard') {
+                if (qiSubMode === 'direct') {
+                    const cardDigits = document.getElementById('qi-card-number').value.replace(/\D/g, '');
+                    const holderName = document.getElementById('qi-card-holder').value.trim();
+                    const expiry = document.getElementById('qi-card-expiry').value.trim();
+                    const cvv = document.getElementById('qi-card-cvv').value.replace(/\D/g, '');
+
+                    if (cardDigits.length !== 16) {
+                        showToast('يرجى إدخال رقم بطاقة كي كارد صحيح مكون من 16 رقماً', 'error');
+                        return null;
+                    }
+                    if (!holderName || expiry.length !== 5 || cvv.length < 3) {
+                        showToast('يرجى إكمال اسم حامل البطاقة، تاريخ الانتهاء، ورمز CVV', 'error');
+                        return null;
+                    }
+                    const last4 = cardDigits.slice(-4);
+                    paymentSummaryText = `💳 *طريقة الدفع:* بطاقة كي كارد (QiCard / ماستركارد الرافدين)\n   • *نوع العملية:* دفع إلكتروني بالبطاقة (تنتهي بـ ${last4})\n   • *اسم حامل البطاقة:* ${holderName}`;
+                } else {
+                    const receiptId = document.getElementById('qi-receipt-id').value.trim();
+                    if (!receiptId) {
+                        showToast('يرجى إدخال رقم الوصل أو رقم عملية التحويل لبطاقة كي كارد', 'error');
+                        return null;
+                    }
+                    paymentSummaryText = `💳 *طريقة الدفع:* تحويل مباشر عبر كي كارد (QiCard)\n   • *رقم محفظة المتجر:* ${STORE_QICARD_NUMBER}\n   • *رقم الوصل / العملية:* ${receiptId}`;
+                }
+            } else {
+                paymentSummaryText = `💵 *طريقة الدفع:* الدفع نقداً عند الاستلام (COD)`;
+            }
+
+            const orderRef = generateOrderRef();
+            let totalUSD = 0;
+            const itemsLines = cart.map((item, i) => {
+                const subTotal = item.priceUSD * item.qty;
+                totalUSD += subTotal;
+                return `${i + 1}. ${item.name} (العدد: ${item.qty}) — ${formatPrice(subTotal)}`;
+            }).join('\n');
+
+            const iqdTotal = getExactIQD(totalUSD).toLocaleString('en-US');
+
+            let message = `🖥️ *طلب جديد من متجر حسن محمد للبي سي (HASSAN PC)*\n`;
+            message += `🔖 *رقم الطلب المرجعي:* #${orderRef}\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `📍 *المحافظة:* ${city}\n`;
+            message += `🏠 *العنوان:* ${address}\n`;
+            message += `📞 *الهاتف:* ${phone}\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `🛒 *المنتجات والتجميعات المطلوبة:*\n${itemsLines}\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `${paymentSummaryText}\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `💰 *المجموع بالدولار:* $${totalUSD.toLocaleString('en-US')}\n`;
+            message += `🇮🇶 *المجموع بالدينار العراقي:* ${iqdTotal} د.ع\n`;
+
+            if (notes) {
+                message += `📝 *ملاحظات:* ${notes}\n`;
+            }
+
+            return message;
+        }
+
+        function sendOrderViaWhatsApp() {
+            const message = buildOrderMessageText();
+            if (!message) return;
+
+            const orderRef = generateOrderRef();
+            const confirmBox = document.getElementById('order-confirmation-box');
+            const refBadge = document.getElementById('order-ref-badge');
+            if (confirmBox && refBadge) {
+                refBadge.textContent = `#${orderRef}`;
+                confirmBox.classList.remove('hidden');
+            }
+
+            const whatsappUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            showToast(`تم تجهيز الطلب #${orderRef} وفتح واتساب بنجاح!`, 'success');
+        }
+
+        function copyOrderDetails() {
+            const message = buildOrderMessageText();
+            if (!message) return;
+
+            const orderRef = generateOrderRef();
+            const confirmBox = document.getElementById('order-confirmation-box');
+            const refBadge = document.getElementById('order-ref-badge');
+            if (confirmBox && refBadge) {
+                refBadge.textContent = `#${orderRef}`;
+                confirmBox.classList.remove('hidden');
+            }
+
+            copyTextFallback(message, `تم نسخ تفاصيل الطلب #${orderRef} إلى الحافظة بنجاح!`);
+        }
+
+        function openShareModal() {
+            const urlInput = document.getElementById('share-current-url');
+            const hintEl = document.getElementById('share-link-hint');
+            const currentHref = window.location.href;
+            const isLiveHttp = currentHref.startsWith('http://') || currentHref.startsWith('https://');
+            const savedUrl = (localStorage.getItem(SAVED_ONLINE_URL_KEY) || '').trim();
+            const activeShareUrl = isLiveHttp ? currentHref : (savedUrl || currentHref);
+
+            if (urlInput) {
+                urlInput.value = activeShareUrl;
+            }
+            if (hintEl) {
+                if (isLiveHttp) {
+                    hintEl.innerHTML = 'موقعك منشور أونلاين الآن على <strong class="text-emerald-400">' + currentHref + '</strong> ويمكنك نسخه أو مشاركته مباشرة.';
+                } else if (savedUrl) {
+                    hintEl.innerHTML = 'تم اعتماد رابطك المنشور أونلاين (<strong class="text-emerald-400">' + savedUrl + '</strong>) لأزرار الفتح والمشاركة.';
+                } else {
+                    hintEl.innerHTML = 'إذا نشرت الموقع على رابط أونلاين، الصق الرابط هنا واضغط <strong class="text-amber-300">حفظ الرابط</strong> ثم شاركه مباشرة، أو اضغط <strong class="text-sky-400">تحميل index.html</strong> لرفعه.';
+                }
+            }
+            const modal = document.getElementById('share-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function getActiveShareUrl() {
+            const inputEl = document.getElementById('share-current-url');
+            const typed = inputEl ? inputEl.value.trim() : '';
+            if (typed && (typed.startsWith('http://') || typed.startsWith('https://'))) {
+                return typed;
+            }
+            const currentHref = window.location.href;
+            if (currentHref.startsWith('http://') || currentHref.startsWith('https://')) {
+                return currentHref;
+            }
+            const savedUrl = (localStorage.getItem(SAVED_ONLINE_URL_KEY) || '').trim();
+            return savedUrl || currentHref;
+        }
+
+        function saveOnlineStoreUrl() {
+            const inputEl = document.getElementById('share-current-url');
+            if (!inputEl) return;
+            let raw = inputEl.value.trim();
+            if (!raw) {
+                localStorage.removeItem(SAVED_ONLINE_URL_KEY);
+                showToast('تم مسح الرابط المخصص', 'info');
+                openShareModal();
+                return;
+            }
+            if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
+                raw = 'https://' + raw;
+            }
+            inputEl.value = raw;
+            localStorage.setItem(SAVED_ONLINE_URL_KEY, raw);
+            showToast('تم حفظ رابط المتجر أونلاين بنجاح!', 'success');
+            openShareModal();
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('share-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function switchSupportTab(tab) {
+            activeSupportTab = tab;
+            const tabChat = document.getElementById('sup-tab-chat');
+            const tabInbox = document.getElementById('sup-tab-inbox');
+            const viewChat = document.getElementById('support-view-chat');
+            const viewInbox = document.getElementById('support-view-inbox');
+
+            if (tab === 'inbox') {
+                if (tabInbox) tabInbox.className = "py-2 px-3 rounded-lg bg-amber-500 text-slate-950 transition-all flex items-center justify-center gap-1.5";
+                if (tabChat) tabChat.className = "py-2 px-3 rounded-lg text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5";
+                if (viewInbox) viewInbox.classList.remove('hidden');
+                if (viewChat) viewChat.classList.add('hidden');
+                updateSupportAdminView();
+            } else {
+                if (tabChat) tabChat.className = "py-2 px-3 rounded-lg bg-sky-500 text-slate-950 transition-all flex items-center justify-center gap-1.5";
+                if (tabInbox) tabInbox.className = "py-2 px-3 rounded-lg text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5";
+                if (viewChat) viewChat.classList.remove('hidden');
+                if (viewInbox) viewInbox.classList.add('hidden');
+                renderSupportMessages();
+            }
+        }
+
+        function updateSupportAdminView() {
+            const lockScreen = document.getElementById('support-admin-lock-screen');
+            const adminPanel = document.getElementById('support-admin-panel');
+            if (!lockScreen || !adminPanel) return;
+
+            if (isSupportAdminUnlocked) {
+                lockScreen.classList.add('hidden');
+                adminPanel.classList.remove('hidden');
+                renderSupportInbox();
+            } else {
+                lockScreen.classList.remove('hidden');
+                adminPanel.classList.add('hidden');
+            }
+        }
+
+        function unlockSupportAdmin(event) {
+            if (event) event.preventDefault();
+            const pinInput = document.getElementById('support-admin-pin');
+            const entered = pinInput ? pinInput.value.trim() : '';
+
+            if (entered === SUPPORT_ADMIN_PIN) {
+                isSupportAdminUnlocked = true;
+                sessionStorage.setItem('hassan_pc_admin_unlocked', 'true');
+                if (pinInput) pinInput.value = '';
+                updateSupportAdminView();
+                showToast('تم فتح صندوق وارد الإدارة بنجاح', 'success');
+            } else {
+                showToast('رمز الإدارة غير صحيح! هذا القسم مخصص لحسن محمد فقط.', 'error');
+            }
+        }
+
+        function lockSupportAdmin() {
+            isSupportAdminUnlocked = false;
+            sessionStorage.removeItem('hassan_pc_admin_unlocked');
+            updateSupportAdminView();
+            showToast('تم قفل صندوق رسائل الإدارة', 'info');
+        }
+
+        function toggleSupportModal(initialTab = null) {
+            const modal = document.getElementById('support-modal');
+            if (!modal) return;
+
+            const willOpen = modal.classList.contains('hidden');
+            if (willOpen) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                switchSupportTab(initialTab || activeSupportTab || 'chat');
+                updateSupportBadge();
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function copyTextFallback(text, successMsg) {
+            if (!text) return;
+            try {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = text;
+                tempTextarea.setAttribute('readonly', '');
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.opacity = '0';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                const copied = document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+                if (copied) {
+                    showToast(successMsg || 'تم النسخ بنجاح!', 'success');
+                    return;
+                }
+            } catch (err) {}
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg || 'تم النسخ بنجاح!', 'success'))
+                    .catch(() => showToast('تعذر النسخ التلقائي، يرجى النسخ يدوياً', 'error'));
+            } else {
+                showToast('تعذر النسخ التلقائي، يرجى النسخ يدوياً', 'error');
+            }
+        }
+
+        function openStoreInNewTab() {
+            const targetUrl = getActiveShareUrl();
+            try {
+                window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            } catch (err) {
+                showToast('تعذر فتح تبويب جديد في هذا المتصفح', 'error');
+            }
+        }
+
+        function copyCurrentStoreUrl() {
+            copyTextFallback(getActiveShareUrl(), 'تم نسخ رابط المتجر بنجاح!');
+        }
+
+        function shareViaWhatsApp() {
+            const shareUrl = getActiveShareUrl();
+            const shareText = `تصفح متجر حسن محمد لتجميعات البي سي والهاردوير (HASSAN PC STORE): ${shareUrl}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+        }
+
+        function shareViaTelegram() {
+            const shareUrl = getActiveShareUrl();
+            const shareText = 'متجر حسن محمد لتجميعات البي سي والهاردوير (HASSAN PC STORE)';
+            const url = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank');
+        }
+
+        function nativeSystemShare() {
+            const shareUrl = getActiveShareUrl();
+            if (navigator.share) {
+                navigator.share({
+                    title: 'حسن محمد | متجر تجميعات البي سي والهاردوير',
+                    text: 'تجميعات احترافية وقطع هاردوير أصلية في متجر حسن محمد',
+                    url: shareUrl
+                }).catch(() => {});
+            } else {
+                copyCurrentStoreUrl();
+            }
+        }
+
+        function setupPwaManifestAndWorker() {
+            const manifestObj = {
+                name: "حسن محمد | متجر تجميعات البي سي",
+                short_name: "حسن محمد PC",
+                description: "متجر حسن محمد لتجميعات البي سي والهاردوير الاحترافي",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#070a12",
+                theme_color: "#0ea5e9",
+                icons: [
+                    {
+                        src: "https://placehold.co/192x192/070a12/38bdf8?text=HM",
+                        sizes: "192x192",
+                        type: "image/png"
+                    },
+                    {
+                        src: "https://placehold.co/512x512/070a12/f59e0b?text=HM",
+                        sizes: "512x512",
+                        type: "image/png"
+                    }
+                ]
+            };
+
+            try {
+                const jsonStr = JSON.stringify(manifestObj);
+                const manifestLink = document.getElementById('pwa-manifest-link');
+                if (manifestLink) {
+                    manifestLink.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(jsonStr));
+                }
+            } catch (err) {}
+
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+                const swCode = `
+                    self.addEventListener('install', event => { self.skipWaiting(); });
+                    self.addEventListener('activate', event => { event.waitUntil(self.clients.claim()); });
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+                    });
+                `;
+                try {
+                    const blob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(blob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                } catch (err) {}
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const installBtn = document.getElementById('install-app-btn');
+            if (installBtn) {
+                installBtn.classList.remove('hidden');
+                installBtn.classList.add('inline-flex');
+            }
+            const statusText = document.getElementById('install-status-text');
+            if (statusText) {
+                statusText.textContent = 'التطبيق جاهز للتثبيت المباشر الآن على جهازك!';
+            }
+        });
+
+        function triggerAppInstall() {
+            const statusText = document.getElementById('install-status-text');
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult && choiceResult.outcome === 'accepted') {
+                        showToast('تم بدء تثبيت تطبيق حسن محمد PC بنجاح!', 'success');
+                    }
+                    deferredInstallPrompt = null;
+                }).catch(() => {});
+                return;
+            }
+
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            const msg = isIos
+                ? 'على آيفون: اضغط زر المشاركة (Share) في Safari ثم اختر "إضافة إلى الشاشة الرئيسية".'
+                : 'لتثبيت المتجر كتطبيق: افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".';
+
+            if (statusText) {
+                statusText.textContent = msg;
+            }
+            showToast(msg, 'info');
+        }
+
+        function directDownloadStoreFile() {
+            const fallbackBox = document.getElementById('download-fallback-box');
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'index.html';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                showToast('تم بدء تحميل ملف المتجر باسم index.html', 'success');
+            } catch (err) {
+                if (fallbackBox) fallbackBox.classList.remove('hidden');
+                showToast('تعذر التنزيل المباشر هنا، استخدم خيار الحفظ اليدوي الموضح', 'error');
+            }
+        }
+
+        function openApkBuilderFlow() {
+            copyTextFallback(window.location.href, 'تم نسخ الرابط! تم فتح PWABuilder لبناء حزمة أندرويد APK');
+            window.open('https://www.pwabuilder.com/', '_blank', 'noopener,noreferrer');
+        }
+
+        function updateSupportBadge() {
+            const badge = document.getElementById('support-inbox-badge');
+            const navBadge = document.getElementById('nav-support-count');
+            if (badge) badge.textContent = String(supportTickets.length);
+            if (navBadge) navBadge.textContent = String(supportTickets.length);
+        }
+
+        function renderSupportMessages() {
+            const listEl = document.getElementById('support-messages-list');
+            if (!listEl) return;
+
+            listEl.innerHTML = supportMessages.map(msg => {
+                const isUser = msg.sender === 'user';
+                return `
+                    <div class="rounded-2xl p-3 text-xs leading-relaxed ${isUser
+                        ? 'bg-sky-500/15 border border-sky-500/30 text-white mr-4'
+                        : 'bg-slate-900 border border-slate-800 text-slate-200 ml-4'}">
+                        <div class="flex items-center justify-between text-[10px] mb-1 ${isUser ? 'text-sky-300' : 'text-amber-400'} font-bold">
+                            <span>${msg.author}</span>
+                            <span>${msg.time}</span>
+                        </div>
+                        <p class="whitespace-pre-line">${msg.text}</p>
+                    </div>
+                `;
+            }).join('');
+
+            listEl.scrollTop = listEl.scrollHeight;
+        }
+
+        function applyQuickSupportTopic(topicText) {
+            const msgInput = document.getElementById('sup-message');
+            if (msgInput) {
+                msgInput.value = topicText;
+                msgInput.focus();
+            }
+        }
+
+        function buildSupportTicketText() {
+            const name = document.getElementById('sup-name').value.trim();
+            const phone = document.getElementById('sup-phone').value.trim();
+            const topic = document.getElementById('sup-topic').value;
+            const text = document.getElementById('sup-message').value.trim();
+
+            if (!name || !phone || !text) {
+                showToast('يرجى إدخال اسمك، رقم هاتفك، ونص الرسالة أولاً', 'error');
+                return null;
+            }
+
+            const ticketCode = 'SUP-' + Math.floor(1000 + Math.random() * 9000);
+            const formatted =
+                `🛠️ *رسالة دعم فني — متجر حسن محمد (HASSAN PC)*\n` +
+                `🔖 *رقم التذكرة:* #${ticketCode}\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `👤 *الاسم:* ${name}\n` +
+                `📞 *رقم الهاتف:* ${phone}\n` +
+                `📌 *القسم:* ${topic}\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `💬 *الرسالة:*\n${text}`;
+
+            return { ticketCode, name, phone, topic, text, formatted };
+        }
+
+        function saveTicketToSiteInbox(payload, openWhatsapp = false) {
+            const nowTime = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+            const nowDate = new Date().toLocaleDateString('ar-IQ');
+
+            const ticketRecord = {
+                id: payload.ticketCode,
+                name: payload.name,
+                phone: payload.phone,
+                topic: payload.topic,
+                message: payload.text,
+                reply: '',
+                status: 'جديدة',
+                time: `${nowDate} • ${nowTime}`
+            };
+
+            supportTickets.unshift(ticketRecord);
+            localStorage.setItem('hassan_pc_support_tickets', JSON.stringify(supportTickets));
+
+            supportMessages.push({
+                sender: 'user',
+                author: `${payload.name} (#${payload.ticketCode})`,
+                text: `[${payload.topic}]\n${payload.text}`,
+                time: nowTime
+            });
+            supportMessages.push({
+                sender: 'support',
+                author: 'الدعم الفني — الموقع',
+                text: openWhatsapp
+                    ? `تم حفظ رسالتك (#${payload.ticketCode}) وتجهيز إرسالها إلى واتساب حسن محمد (07738325031).`
+                    : `تم استلام رسالتك (#${payload.ticketCode}) وحفظها بنجاح وسيرد عليك حسن محمد قريباً.`,
+                time: nowTime
+            });
+
+            localStorage.setItem('hassan_pc_support_msgs', JSON.stringify(supportMessages));
+            renderSupportMessages();
+            renderSupportInbox();
+            updateSupportBadge();
+
+            document.getElementById('sup-message').value = '';
+
+            if (openWhatsapp) {
+                const whatsappUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(payload.formatted)}`;
+                window.open(whatsappUrl, '_blank');
+                showToast(`تم حفظ الرسالة #${payload.ticketCode} وفتح واتساب!`, 'success');
+            } else {
+                showToast(`تم إرسال رسالتك (#${payload.ticketCode}) إلى الدعم الفني بنجاح!`, 'success');
+            }
+        }
+
+        function submitSupportTicket(event) {
+            event.preventDefault();
+            const payload = buildSupportTicketText();
+            if (!payload) return;
+            saveTicketToSiteInbox(payload, false);
+        }
+
+        function sendSupportTicketToWhatsApp() {
+            const payload = buildSupportTicketText();
+            if (!payload) return;
+            saveTicketToSiteInbox(payload, true);
+        }
+
+        function renderSupportInbox() {
+            const listEl = document.getElementById('support-inbox-list');
+            if (!listEl) return;
+
+            const searchEl = document.getElementById('support-inbox-search');
+            const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+
+            const filtered = supportTickets.filter(t =>
+                !q ||
+                t.name.toLowerCase().includes(q) ||
+                t.phone.toLowerCase().includes(q) ||
+                t.id.toLowerCase().includes(q) ||
+                t.message.toLowerCase().includes(q) ||
+                t.topic.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10 bg-slate-950/60 border border-slate-800/80 rounded-2xl space-y-1.5">
+                        <i class="fa-solid fa-envelope-open-text text-2xl text-slate-600"></i>
+                        <p class="text-xs font-bold text-slate-400">لا توجد رسائل دعم فني محفوظة حالياً</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(ticket => {
+                const safeId = ticket.id.replace(/'/g, '');
+                const isReplied = ticket.status === 'تم الرد';
+                return `
+                    <div class="bg-slate-950 border ${isReplied ? 'border-emerald-500/30' : 'border-amber-500/30'} rounded-2xl p-3.5 space-y-2.5 text-xs">
+                        <div class="flex items-start justify-between gap-2 border-b border-slate-800/80 pb-2">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-black text-white text-xs">${ticket.name}</span>
+                                    <span dir="ltr" class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">#${safeId}</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded font-bold ${isReplied ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'}">${ticket.status || 'جديدة'}</span>
+                                </div>
+                                <div class="text-[10px] text-slate-400 mt-1 flex flex-wrap items-center gap-2">
+                                    <span dir="ltr"><i class="fa-solid fa-phone text-sky-400 ml-1"></i>${ticket.phone}</span>
+                                    <span>•</span>
+                                    <span class="text-amber-300 font-bold">${ticket.topic}</span>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-slate-500 shrink-0">${ticket.time}</span>
+                        </div>
+
+                        <p class="text-slate-200 whitespace-pre-line leading-relaxed bg-slate-900/80 rounded-xl p-2.5 border border-slate-800/70">${ticket.message}</p>
+
+                        ${ticket.reply ? `
+                            <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-2.5 text-[11px] text-emerald-200">
+                                <span class="font-black text-emerald-400 block mb-0.5">رد حسن محمد (الإدارة):</span>
+                                <span class="whitespace-pre-line">${ticket.reply}</span>
+                            </div>
+                        ` : ''}
+
+                        <div class="flex items-center gap-2 pt-1">
+                            <input type="text" id="reply-input-${safeId}" value="${(ticket.reply || '').replace(/"/g, '&quot;')}"
+                                placeholder="اكتب رد الإدارة هنا..."
+                                class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-[11px] text-white focus:border-emerald-400 focus:outline-none">
+                            <button type="button" onclick="saveTicketReply('${safeId}')"
+                                class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] transition-all shrink-0">
+                                حفظ الرد
+                            </button>
+                            <button type="button" onclick="deleteSupportTicket('${safeId}')" title="حذف الرسالة"
+                                class="p-1.5 rounded-xl bg-slate-900 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-slate-800 transition-all shrink-0">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function saveTicketReply(ticketId) {
+            if (!isSupportAdminUnlocked) {
+                showToast('عذراً، فقط الإدارة (حسن محمد) يمكنها الرد على الدعم الفني!', 'error');
+                return;
+            }
+            const inputEl = document.getElementById(`reply-input-${ticketId}`);
+            if (!inputEl) return;
+            const replyText = inputEl.value.trim();
+            if (!replyText) {
+                showToast('اكتب نص الرد أولاً قبل الحفظ', 'error');
+                return;
+            }
+
+            const idx = supportTickets.findIndex(t => t.id === ticketId);
+            if (idx === -1) return;
+
+            supportTickets[idx].reply = replyText;
+            supportTickets[idx].status = 'تم الرد';
+            localStorage.setItem('hassan_pc_support_tickets', JSON.stringify(supportTickets));
+
+            supportMessages.push({
+                sender: 'support',
+                author: `رد حسن محمد (#${ticketId})`,
+                text: replyText,
+                time: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
+            });
+            localStorage.setItem('hassan_pc_support_msgs', JSON.stringify(supportMessages));
+
+            renderSupportInbox();
+            renderSupportMessages();
+            showToast(`تم حفظ الرد على التذكرة #${ticketId} بنجاح!`, 'success');
+        }
+
+        function deleteSupportTicket(ticketId) {
+            if (!isSupportAdminUnlocked) {
+                showToast('عذراً، هذه الصلاحية للإدارة فقط!', 'error');
+                return;
+            }
+            supportTickets = supportTickets.filter(t => t.id !== ticketId);
+            localStorage.setItem('hassan_pc_support_tickets', JSON.stringify(supportTickets));
+            renderSupportInbox();
+            updateSupportBadge();
+            showToast('تم حذف الرسالة من السجل', 'info');
+        }
+
+        function clearSupportInbox() {
+            if (!isSupportAdminUnlocked) {
+                showToast('عذراً، هذه الصلاحية للإدارة فقط!', 'error');
+                return;
+            }
+            supportTickets = [];
+            localStorage.setItem('hassan_pc_support_tickets', JSON.stringify(supportTickets));
+            renderSupportInbox();
+            updateSupportBadge();
+            showToast('تم مسح سجل رسائل الدعم الفني', 'info');
+        }
+
+        function copySupportMessageOnly() {
+            const payload = buildSupportTicketText();
+            if (!payload) return;
+            copyTextFallback(payload.formatted, `تم نسخ رسالة الدعم #${payload.ticketCode} بنجاح!`);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const colors = {
+                success: 'bg-slate-900 border-sky-500 text-white',
+                error: 'bg-slate-900 border-rose-500 text-rose-200',
+                info: 'bg-slate-900 border-amber-500 text-amber-200'
+            };
+            const icons = {
+                success: '<i class="fa-solid fa-circle-check text-sky-400 text-lg"></i>',
+                error: '<i class="fa-solid fa-circle-exclamation text-rose-400 text-lg"></i>',
+                info: '<i class="fa-solid fa-circle-info text-amber-400 text-lg"></i>'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl text-xs sm:text-sm font-bold transition-all transform translate-y-2 opacity-0 ${colors[type]}`;
+            toast.innerHTML = `${icons[type]}<span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupPwaManifestAndWorker();
+            refreshDualPriceElements();
+            renderProducts();
+            updateBuilder();
+            renderCart();
+            updateSupportBadge();
+        });
+    </script>
+</body>
+</html>
